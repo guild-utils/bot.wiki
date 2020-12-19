@@ -1,4 +1,4 @@
-openssl.cfg
+openssl.cnf
 ```
 #
 # OpenSSL example configuration file.
