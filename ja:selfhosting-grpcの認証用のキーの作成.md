@@ -370,15 +370,12 @@ openssl req -new -key client/client.key -out client/client.csr -config openssl.c
 openssl ca -in client/client.csr -out client/client.crt -days 3650 -config openssl.cnf
 
 mkdir server-keys
-cp ca/ca.crt server-keys
-cp server/server.crt server-keys
-cp server/server.key server-keys
+copy ca\ca.crt server-keys
+copy server\server.crt server-keys
+copy server\server.key server-keys
 
 mkdir client-keys
-cp ca/ca.crt client-keys
-cp client/client.crt client-keys
-cp client/client.key client-keys
-
-kubectl create configmap --from-file=client-keys
-kubectl create configmap --from-file=server-keys
+copy ca\ca.crt client-keys
+copy client\client.crt client-keys
+copy client\client.key client-keys
 ```
