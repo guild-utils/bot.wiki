@@ -3,8 +3,8 @@
 - 以下のようにリソースをデプロイしていきます
 ```
 # grpcの認証関係(ホントはkeyとかsecret使ったほうがいい気もする)
-kubectl create configmap --from-file=../client-keys
-kubectl create configmap --from-file=../server-keys
+kubectl create configmap --from-file=./client-keys
+kubectl create configmap --from-file=./server-keys
 
 # mixerをdeploy
 kubectl apply -f deploy-mixer.yaml
