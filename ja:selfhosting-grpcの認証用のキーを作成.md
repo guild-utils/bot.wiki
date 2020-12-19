@@ -348,3 +348,37 @@ tsa_name		= yes	# Must the TSA name be included in the reply?
 ess_cert_id_chain	= no	# Must the ESS cert id chain be included?
 				# (optional, default: no)
 ```
+
+```
+mkdir ca
+openssl genrsa -aes256 -out ca/ca.key 2048
+openssl req -new -key ca/ca.key -out ca/ca.csr -config openssl.cnf
+openssl x509 -days 3650 -in ca/ca.csr -req -signkey ca/ca.key -out ca/ca.crt
+fsutil file createnew ca/index.txt 0
+echo 00 > ca/serial
+mkdir ca\newcerts
+mkdir server
+openssl genrsa -out server/server.key 2048
+# Common Nameはguj-mixier
+openssl req -new -key server/server.key -out server/server.csr -config openssl.cnf
+openssl ca -in server/server.csr -out server/server.crt -days 3650 -config openssl.cnf
+
+mkdir client
+openssl genrsa -out client/client.key 2048
+# Common Nameはguj
+openssl req -new -key client/client.key -out client/client.csr -config openssl.cnf
+openssl ca -in client/client.csr -out client/client.crt -days 3650 -config openssl.cnf
+
+mkdir server-keys
+cp ca/ca.crt server-keys
+cp server/server.crt server-keys
+cp server/server.key server-keys
+
+mkdir client-keys
+cp ca/ca.crt client-keys
+cp client/client.crt client-keys
+cp client/client.key client-keys
+
+kubectl create configmap --from-file=client-keys
+kubectl create configmap --from-file=server-keys
+```
