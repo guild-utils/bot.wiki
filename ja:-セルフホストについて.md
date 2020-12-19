@@ -1,0 +1,2 @@
+ - kubernetes cluster(minikube、GKEなど)を用意してください。
+ - します
